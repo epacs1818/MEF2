@@ -1,0 +1,251 @@
+==============================================================================
+ ESTRUTURA DO FICHEIRO DE DADOS PARA OS ELEMENTOS Q8 E Q9  (04_Chapa)
+==============================================================================
+
+O programa MEFBidimensional.py le o ficheiro Input_Q4_160.txt. O formato e o
+mesmo do Q4: blocos separados por linhas de "====", lidos com readline() por
+ordem. Para correr Q8 ou Q9 muda-se APENAS o bloco "DADOS GERAIS", as
+coordenadas, as conectividades e o numero de pontos de integracao.
+
+------------------------------------------------------------------------------
+ 1) O QUE MUDA FACE AO Q4
+------------------------------------------------------------------------------
+
+  Bloco                  Q4 (actual)              Q8              Q9
+  ---------------------  -----------------------  --------------  --------------
+  tipo de elemento       1 (quadrilateral)        1               1
+  n_nos_elem (DADOS      4                        8               9
+    GERAIS)
+  n_pont_int_csi / eta   2  2                     3  3            3  3
+  linha de elemento      elem + 4 nos + mat +     elem + 8 nos +  elem + 9 nos +
+                           secao                    mat + secao     mat + secao
+  coordenadas            nnos linhas              nnos linhas     nnos linhas
+
+  ATENCAO: a quadratura de Gauss implementada aceita 1, 2 ou 3 pontos por
+  direcao. Para Q8 e Q9 e OBRIGATORIO usar 3 e 3: com 2x2 a matriz de rigidez
+  do Q8 fica com modos de energia nula (rank deficiency) e os resultados saem
+  errados sem dar erro. A quadratura de 4 pontos continua por implementar.
+
+------------------------------------------------------------------------------
+ 2) NUMERACAO LOCAL DOS NOS  (convencao deste programa)
+------------------------------------------------------------------------------
+
+  Os 4 cantos seguem a MESMA ordem do Q4 ja implementado (e do
+  Input_Q4_160.txt): x minimo/y minimo, x maximo/y minimo, x minimo/y maximo,
+  x maximo/y maximo. As arestas 5 a 8 seguem o sentido anti-horario.
+
+        eta
+         ^
+         |
+    3----7----4        Q8 : nos 1 a 8
+    |         |        Q9 : nos 1 a 9 ( acrescenta o no 9 no centro )
+    8         6
+    |         |
+    1----5----2  ---> csi
+
+  No local   csi   eta   Posicao geometrica
+  ---------  ----  ----  --------------------------------------------
+     1        -1    -1   canto inferior esquerdo
+     2        +1    -1   canto inferior direito
+     3        -1    +1   canto superior esquerdo
+     4        +1    +1   canto superior direito
+     5         0    -1   meio da aresta 1-2 (base)
+     6        +1     0   meio da aresta 2-4 (direita)
+     7         0    +1   meio da aresta 3-4 (topo)
+     8        -1     0   meio da aresta 1-3 (esquerda)
+     9         0     0   centro do elemento (so Q9)
+
+  NOTA IMPORTANTE: nos cantos 3 e 4 esta numeracao esta TROCADA face ao PDF
+  "Desenvolvimento dos Elementos Quadrilateros Q4 Q8 e Q9" (que usa ordem
+  anti-horaria: 3 = (+1,+1) e 4 = (-1,+1)). A troca e deliberada, para o Q8/Q9
+  ficar coerente com o Q4 que ja existe no programa e com o Input_Q4_160.txt,
+  onde o elemento 1 e "1 2 7 8" = (0,0), (1000,0), (0,400), (1000,400).
+  As arestas 5 a 8 e o centro 9 sao iguais aos do PDF.
+
+------------------------------------------------------------------------------
+ 3) CORRESPONDENCIA COM AS EQUACOES DO PDF
+------------------------------------------------------------------------------
+
+  Q8 - funcoes de forma (funcoes_forma)
+  -------------------------------------
+  fi[0]  eq. (27)      fi[4]  eq. (32)   N5 = 1/2 (1-csi^2)(1-eta)
+  fi[1]  eq. (28)      fi[5]  eq. (33)   N6 = 1/2 (1+csi)(1-eta^2)
+  fi[2]  eq. (30)  *   fi[6]  eq. (34)   N7 = 1/2 (1-csi^2)(1+eta)
+  fi[3]  eq. (29)  *   fi[7]  eq. (35)   N8 = 1/2 (1-csi)(1-eta^2)
+  (*) cantos 3 e 4 trocados por causa da numeracao da seccao 2.
+
+  Q8 - derivadas (der_funcoes_forma)
+  ----------------------------------
+  cantos: eq. (37) e (38), avaliadas com (csi_a, eta_a) de cada canto
+  arestas: eq. (39) a (42)
+
+  Q9 - funcoes de forma (funcoes_forma)
+  -------------------------------------
+  fi[0]  eq. (14)      fi[4]  eq. (18)   N5 = 1/2 (1-csi^2) eta (eta-1)
+  fi[1]  eq. (15)      fi[5]  eq. (19)   N6 = 1/2 csi (csi+1)(1-eta^2)
+  fi[2]  eq. (17)  *   fi[6]  eq. (20)   N7 = 1/2 (1-csi^2) eta (eta+1)
+  fi[3]  eq. (16)  *   fi[7]  eq. (21)   N8 = 1/2 csi (csi-1)(1-eta^2)
+                       fi[8]  eq. (22)   N9 = (1-csi^2)(1-eta^2)
+
+  Q9 - derivadas (der_funcoes_forma)
+  ----------------------------------
+  Regra do produto da eq. (24), com as derivadas unidimensionais do L3
+  (l1 = csi(csi-1)/2, l2 = 1-csi^2, l3 = csi(csi+1)/2):
+      dl1/dcsi = csi - 1/2 ,  dl2/dcsi = -2 csi ,  dl3/dcsi = csi + 1/2
+
+  Em ambos os elementos o programa usa:
+      coordenadas adimensionais dos nos  ->  coord_adimensionais_nos_elementos
+      matriz B (3 x 2*n_nos_elem)        ->  matriz_rigidez_elemento
+      pos-processamento nos nos          ->  PosProcessamento
+  que ja sao genericos em n_nos_elem (nao precisaram de alteracao).
+
+------------------------------------------------------------------------------
+ 4) EXEMPLO COMPLETO: VIGA 5000 x 400 COM 2 ELEMENTOS Q8 (13 nos)
+------------------------------------------------------------------------------
+
+  Mesma viga e mesmo carregamento do Input_Q4_160.txt (que usa 5 elementos Q4),
+  agora com 2 elementos Q8. Basta substituir TODO o conteudo do
+  Input_Q4_160.txt por este texto:
+
+============================================================
+				tipo de elemento
+=== Quadrilateral (1) == Triangular(2) =====================
+					1
+============================================================
+
+==== Número de pontos de integração ========================
+tipo de elemento:  			csi				eta
+	Quadrilateral(Gauss):  n_pont_int_csi	n_pont_int_eta
+	Triangular(Hammer):	   n_pont_int	
+-----------------------------------------------------------
+	Quadrilateral
+==== n_pont_int_csi === n_pont_int_eta ====================
+			3					3
+===========================================================
+	Triangular
+==== n_pont_int ===========================================				
+===========================================================
+
+===== DADOS GERAIS =========================================
+	nnos	nelems	n_nos_elem			tipo_EP 
+================================ (EPD = 0) == (EPT = 1)=====
+	13		2		8					1
+============================================================
+
+===== MATERIAIS ================
+	nmats
+================================
+	1
+================================
+	mat		young		poisson
+================================
+	1		2.0E+05		3.0E-01
+================================
+
+== SECOES TRANSVERSAIS =========
+	nsect
+=====================================
+	1
+=====================================
+	secao		espessura	
+=====================================
+	1			3.00E+02				
+=====================================
+
+==== COORDENADAS =============================
+	no	coord_x		coord_y
+==============================================
+	1	0.00E+00	0.00E+00
+	2	2.50E+03	0.00E+00
+	3	0.00E+00	4.00E+02
+	4	2.50E+03	4.00E+02
+	5	1.25E+03	0.00E+00
+	6	2.50E+03	2.00E+02
+	7	1.25E+03	4.00E+02
+	8	0.00E+00	2.00E+02
+	9	5.00E+03	0.00E+00
+	10	5.00E+03	4.00E+02
+	11	3.75E+03	0.00E+00
+	12	5.00E+03	2.00E+02
+	13	3.75E+03	4.00E+02
+==============================================
+
+==== ELEMENTOS ====================================================
+	elem	no1	...	n_nos_elem		material	secao_transversal
+===================================================================
+	1		1	2	3	4	5	6	7	8			1				1
+	2		2	9	4	10	11	12	13	6			1				1
+===================================================================
+
+==== CARREGAMENTOS ===============
+	ncar
+==================================
+	1
+==================================
+	no		dir		val
+==================================
+	10		2		-1.0E+4
+==================================
+
+=== CONDIÇÕES DE CONTORNO =====================
+	n_cond_cont
+================================================
+	4
+================================================
+	no		dir			tipo			valor
+===================(1)rig= (2)mola==============
+	1		1		1					0.0E+0
+	1		2		1					0.0E+0
+	3		1		1					0.0E+0
+	3		2		1					0.0E+0
+================================================
+
+  Leitura das conectividades (elemento 1, nos locais 1 a 8):
+     1 = (0,0)          5 = (1250,0)     base
+     2 = (2500,0)       6 = (2500,200)   direita
+     3 = (0,400)        7 = (1250,400)   topo
+     4 = (2500,400)     8 = (0,200)      esquerda
+  O elemento 2 reaproveita os nos 2, 4 e 6 da interface (x = 2500).
+
+  Para correr a mesma malha com Q9:
+    - n_nos_elem = 9 ;
+    - acrescentar 1 no no centro de cada elemento (x = 1250 e x = 3750,
+      y = 200), passando a 15 nos;
+    - cada linha de elemento passa a ter 9 nos (o no central em ultimo lugar):
+          1  1 2 3 4 5 6 7 8 14   1 1
+          2  2 9 4 10 11 12 13 6 15   1 1
+      com o no 14 = (1250,200) e o no 15 = (3750,200).
+
+------------------------------------------------------------------------------
+ 5) NOTAS E LIMITACOES
+------------------------------------------------------------------------------
+
+  - O programa le sempre o ficheiro "Input_Q4_160.txt" (nome fixo no open()).
+    Para testar Q8/Q9, guarde o Input do Q4 e substitua o conteudo, ou copie o
+    programa e o input para outra pasta.
+
+  - O app.py (Streamlit) so gera dados para Q4 e T3: as opcoes de chapa estao
+    limitadas a esses elementos, portanto os ficheiros de Q8/Q9 tem de ser
+    escritos a mao, seguindo o exemplo da seccao 4.
+
+  - A quadratura de 4 pontos de Gauss continua com "pass" em
+    pontos_integracao(); usar apenas 1, 2 ou 3 pontos por direcao (3 e 3 para
+    Q8 e Q9).
+
+  - O pos-processamento avalia as tensoes e deformacoes NOS NOS do elemento e
+    faz a media nos nos partilhados (PosProcessamento). Para Q8/Q9 as
+    coordenadas adimensionais desses nos estao em
+    coord_adimensionais_nos_elementos(), com a numeracao da seccao 2.
+
+  - O AcadView ja distingue o grau de aproximacao: n_nos_elem = 4 -> grau 1,
+    8 ou 9 -> grau 2 (tipo de elemento 3 = quadrilatero). O ficheiro Output.ogl
+    e escrito no directoria de trabalho.
+
+  - Validacao feita aquando da implementacao (fora do repositorio):
+      * delta de Kronecker, particao da unidade, soma das derivadas nula e
+        derivadas analiticas vs diferencas finitas centrais, para Q4, Q8 e Q9;
+      * patch test com campo linear u = 1e-3 x e v = 2e-3 y imposto nas
+        condicoes de contorno, em quadrado e em quadrilatero distorcido:
+        eps_x, eps_y e gama_xy constantes e exactos em todos os nos;
+      * regressao do Q4: o Output.ogl do Input_Q4_160.txt ficou identico ao
+        gerado antes das alteracoes.
