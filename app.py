@@ -778,13 +778,38 @@ def _seccao_convergencia(
     _mostrar_convergencia(tabela, L, elemento)
 
 
+def _apresentacao() -> Path | None:
+    """PDF da apresentação que estiver na pasta da chapa."""
+    candidatos = sorted(PASTA_CHAPA.glob("Apresenta*.pdf")) or sorted(PASTA_CHAPA.glob("*.pdf"))
+    return candidatos[0] if candidatos else None
+
+
+def _botao_apresentacao() -> None:
+    ficheiro = _apresentacao()
+    if ficheiro is None:
+        return
+    st.download_button(
+        "Apresentação",
+        data=ficheiro.read_bytes(),
+        file_name=ficheiro.name,
+        mime="application/pdf",
+        icon=":material/picture_as_pdf:",
+        width="stretch",
+        key="descarregar_apresentacao",
+    )
+
+
 def main() -> None:
     st.set_page_config(page_title="Malhas MEF — chapa", layout="wide")
-    st.title("Gerador de malhas — chapa")
-    st.caption(
-        "Os dois exercícios de viga com malha automática. O ficheiro gerado é lido por "
-        "`04_Chapa/MEFBidimensional.py`."
-    )
+    cabecalho, canto = st.columns([6, 1], vertical_alignment="center")
+    with cabecalho:
+        st.title("Gerador de malhas — chapa")
+        st.caption(
+            "Os dois exercícios de viga com malha automática. O ficheiro gerado é lido por "
+            "`04_Chapa/MEFBidimensional.py`."
+        )
+    with canto:
+        _botao_apresentacao()
 
     _seccao_problema()
     chave = st.session_state.get("problema")

@@ -143,11 +143,11 @@ def _divisoes(
         n_vao = max(1, round(L / aresta))
 
     blocos: list[tuple[float, float, int]] = []
-    if problema == "biapoiada":
+    if problema == "biapoiada" and a > 1e-9:
         n_ext = max(1, round(a / aresta))
         blocos.append((-a, 0.0, n_ext))
     blocos.append((0.0, L, n_vao))
-    if problema == "biapoiada":
+    if problema == "biapoiada" and a > 1e-9:
         blocos.append((L, L + a, n_ext))
     return blocos, n_y
 
@@ -275,12 +275,13 @@ def carga_linear(
                 continue
             x0, x1 = pontos[0][0], pontos[-1][0]
             comprimento = x1 - x0
+            jacobiano = abs(comprimento)
             parametros = [t for _, t in aresta]
             for g, peso in _GAUSS_3:
                 t = 0.5 * (g + 1.0)
                 q = q1 + (q2 - q1) * (x0 + t * comprimento) / L
                 for indice, forma in zip(indices, _lagrange(t, parametros)):
-                    forcas[indice] = forcas.get(indice, 0.0) + forma * q * comprimento * 0.5 * peso
+                    forcas[indice] = forcas.get(indice, 0.0) + forma * q * jacobiano * 0.5 * peso
     return [(no, 2, -valor) for no, valor in sorted(forcas.items())]
 
 
