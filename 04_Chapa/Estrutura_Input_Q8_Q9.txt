@@ -21,10 +21,10 @@ coordenadas, as conectividades e o numero de pontos de integracao.
                            secao                    mat + secao     mat + secao
   coordenadas            nnos linhas              nnos linhas     nnos linhas
 
-  ATENCAO: a quadratura de Gauss implementada aceita 1, 2 ou 3 pontos por
-  direcao. Para Q8 e Q9 e OBRIGATORIO usar 3 e 3: com 2x2 a matriz de rigidez
-  do Q8 fica com modos de energia nula (rank deficiency) e os resultados saem
-  errados sem dar erro. A quadratura de 4 pontos continua por implementar.
+  ATENCAO: a quadratura de Gauss implementada aceita 1, 2, 3 ou 4 pontos por
+  direcao. Para Q8 e Q9 e OBRIGATORIO usar pelo menos 3 e 3: com 2x2 a matriz
+  de rigidez do Q8 fica com modos de energia nula (rank deficiency) e os
+  resultados saem errados sem dar erro.
 
 ------------------------------------------------------------------------------
  2) NUMERACAO LOCAL DOS NOS  (convencao deste programa)
@@ -228,9 +228,8 @@ tipo de elemento:  			csi				eta
     limitadas a esses elementos, portanto os ficheiros de Q8/Q9 tem de ser
     escritos a mao, seguindo o exemplo da seccao 4.
 
-  - A quadratura de 4 pontos de Gauss continua com "pass" em
-    pontos_integracao(); usar apenas 1, 2 ou 3 pontos por direcao (3 e 3 para
-    Q8 e Q9).
+  - A quadratura de Gauss de pontos_integracao() aceita 1, 2, 3 ou 4 pontos
+    por direcao (usar 3 e 3, ou 4 e 4, para Q8 e Q9).
 
   - O pos-processamento avalia as tensoes e deformacoes NOS NOS do elemento e
     faz a media nos nos partilhados (PosProcessamento). Para Q8/Q9 as

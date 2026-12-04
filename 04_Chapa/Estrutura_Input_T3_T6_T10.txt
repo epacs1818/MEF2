@@ -267,8 +267,8 @@ tipo de elemento:  			csi				eta
   - O app.py (Streamlit) so gera Q4 e T3 e limita n_pont_int a 1..3, portanto
     os ficheiros de T6 e T10 tem de ser escritos a mao, seguindo o exemplo.
 
-  - A quadratura de 4 pontos de Gauss dos quadrilateros continua por
-    implementar (nao e usada pelos triangulares).
+  - A quadratura de Gauss dos quadrilateros aceita 1, 2, 3 ou 4 pontos por
+    direcao; a de Hammer dos triangulos aceita 1, 3, 4, 6 ou 7 pontos.
 
   - O AcadView ja distingue o grau: n_nos_elem 3 -> grau 1, 6 -> grau 2,
     10 -> grau 3, com tipo de elemento 2 (triangulo) no Output.ogl.

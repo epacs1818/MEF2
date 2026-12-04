@@ -1,0 +1,22 @@
+O código está faz simulações apenas com o elemento Q4
+
+1) Completar o código para que o usuário possa utilizar
+elementos quadrilaterais Q8 e Q9 e triangulares T3, T6 e T10.
+
+2) Testar o código para utilizando como exemplo uma viga em balanço
+Fazer o estudo de convergência de malha para todos os elementos.
+
+3) Fazer apresentação do estudo feito
+	Tempo de apresentação: 25min +/- 5min
+	
+	Falar da formulação
+		Como encontrar a matriz de rigidez
+		Vetor de forças 
+		Como calcular deformações
+		Como calcular tensões
+	
+	Falar como  está estrutura do código
+	
+	Apresentar os 2 exemplos
+		Viga em balanço
+		Estrutura a sua escolha

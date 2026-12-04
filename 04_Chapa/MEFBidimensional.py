@@ -218,9 +218,26 @@ def funcoes_forma(tipo_elemento, n_nos_elem, csi, eta):
             fi[2] = 1.0 / 4.0 * (1.0 - csi) * (1.0 + eta)
             fi[3] = 1.0 / 4.0 * (1.0 + csi) * (1.0 + eta)
         elif (n_nos_elem == 8): # aproximação quadrática
-            pass
+            fi = np.zeros((n_nos_elem), dtype = float)
+            fi[0] = 1.0 / 4.0 * (1.0 - csi) * (1.0 - eta) * (-csi - eta - 1.0)
+            fi[1] = 1.0 / 4.0 * (1.0 + csi) * (1.0 - eta) * ( csi - eta - 1.0)
+            fi[2] = 1.0 / 4.0 * (1.0 - csi) * (1.0 + eta) * (-csi + eta - 1.0)
+            fi[3] = 1.0 / 4.0 * (1.0 + csi) * (1.0 + eta) * ( csi + eta - 1.0)
+            fi[4] = 1.0 / 2.0 * (1.0 - csi*csi) * (1.0 - eta)
+            fi[5] = 1.0 / 2.0 * (1.0 + csi) * (1.0 - eta*eta)
+            fi[6] = 1.0 / 2.0 * (1.0 - csi*csi) * (1.0 + eta)
+            fi[7] = 1.0 / 2.0 * (1.0 - csi) * (1.0 - eta*eta)
         elif (n_nos_elem == 9): # aproximação quadrática
-            pass
+            fi = np.zeros((n_nos_elem), dtype = float)
+            fi[0] = 1.0 / 4.0 * csi * eta * (csi - 1.0) * (eta - 1.0)
+            fi[1] = 1.0 / 4.0 * csi * eta * (csi + 1.0) * (eta - 1.0)
+            fi[2] = 1.0 / 4.0 * csi * eta * (csi - 1.0) * (eta + 1.0)
+            fi[3] = 1.0 / 4.0 * csi * eta * (csi + 1.0) * (eta + 1.0)
+            fi[4] = 1.0 / 2.0 * (1.0 - csi*csi) * eta * (eta - 1.0)
+            fi[5] = 1.0 / 2.0 * csi * (csi + 1.0) * (1.0 - eta*eta)
+            fi[6] = 1.0 / 2.0 * (1.0 - csi*csi) * eta * (eta + 1.0)
+            fi[7] = 1.0 / 2.0 * csi * (csi - 1.0) * (1.0 - eta*eta)
+            fi[8] = (1.0 - csi*csi) * (1.0 - eta*eta)
         
     elif (tipo_elemento == 2): #triangular
         if (n_nos_elem == 3): # aproximação linear
@@ -229,9 +246,31 @@ def funcoes_forma(tipo_elemento, n_nos_elem, csi, eta):
             fi[1] = csi
             fi[2] = eta
         elif (n_nos_elem == 6): # aproximação quadrática
-            pass
+            fi = np.zeros((n_nos_elem), dtype = float)
+            L1 = 1.0 - csi - eta
+            L2 = csi
+            L3 = eta
+            fi[0] = L1 * (2.0*L1 - 1.0)
+            fi[1] = L2 * (2.0*L2 - 1.0)
+            fi[2] = L3 * (2.0*L3 - 1.0)
+            fi[3] = 4.0 * L1 * L2
+            fi[4] = 4.0 * L2 * L3
+            fi[5] = 4.0 * L1 * L3
         elif (n_nos_elem == 10): # aproximação cúbica
-            pass
+            fi = np.zeros((n_nos_elem), dtype = float)
+            L1 = 1.0 - csi - eta
+            L2 = csi
+            L3 = eta
+            fi[0] = 1.0 / 2.0 * L1 * (3.0*L1 - 1.0) * (3.0*L1 - 2.0)
+            fi[1] = 1.0 / 2.0 * L2 * (3.0*L2 - 1.0) * (3.0*L2 - 2.0)
+            fi[2] = 1.0 / 2.0 * L3 * (3.0*L3 - 1.0) * (3.0*L3 - 2.0)
+            fi[3] = 9.0 / 2.0 * L1 * L2 * (3.0*L1 - 1.0)
+            fi[4] = 9.0 / 2.0 * L1 * L2 * (3.0*L2 - 1.0)
+            fi[5] = 9.0 / 2.0 * L2 * L3 * (3.0*L2 - 1.0)
+            fi[6] = 9.0 / 2.0 * L2 * L3 * (3.0*L3 - 1.0)
+            fi[7] = 9.0 / 2.0 * L1 * L3 * (3.0*L3 - 1.0)
+            fi[8] = 9.0 / 2.0 * L1 * L3 * (3.0*L1 - 1.0)
+            fi[9] = 27.0 * L1 * L2 * L3
         
     return fi
 
@@ -247,9 +286,26 @@ def der_funcoes_forma(tipo_elemento, n_nos_elem, csi, eta):
             dfi[3,0] =  1.0 / 4.0 * (1.0 + eta); dfi[3,1] =  1.0 / 4.0 * (1.0 + csi) 
             
         elif (n_nos_elem == 8): # aproximação quadrática
-            pass
+            dfi = np.zeros((n_nos_elem,2), dtype = float)
+            dfi[0,0] =  1.0 / 4.0 * (1.0 - eta) * ( 2.0*csi + eta); dfi[0,1] =  1.0 / 4.0 * (1.0 - csi) * ( csi + 2.0*eta)
+            dfi[1,0] =  1.0 / 4.0 * (1.0 - eta) * ( 2.0*csi - eta); dfi[1,1] =  1.0 / 4.0 * (1.0 + csi) * (-csi + 2.0*eta)
+            dfi[2,0] =  1.0 / 4.0 * (1.0 + eta) * ( 2.0*csi - eta); dfi[2,1] =  1.0 / 4.0 * (1.0 - csi) * (-csi + 2.0*eta)
+            dfi[3,0] =  1.0 / 4.0 * (1.0 + eta) * ( 2.0*csi + eta); dfi[3,1] =  1.0 / 4.0 * (1.0 + csi) * ( csi + 2.0*eta)
+            dfi[4,0] = -csi * (1.0 - eta);                          dfi[4,1] = -1.0 / 2.0 * (1.0 - csi*csi)
+            dfi[5,0] =  1.0 / 2.0 * (1.0 - eta*eta);                dfi[5,1] = -eta * (1.0 + csi)
+            dfi[6,0] = -csi * (1.0 + eta);                          dfi[6,1] =  1.0 / 2.0 * (1.0 - csi*csi)
+            dfi[7,0] = -1.0 / 2.0 * (1.0 - eta*eta);                dfi[7,1] = -eta * (1.0 - csi)
         elif (n_nos_elem == 9): # aproximação quadrática
-            pass
+            dfi = np.zeros((n_nos_elem,2), dtype = float)
+            dfi[0,0] =  1.0 / 4.0 * (2.0*csi - 1.0) * eta * (eta - 1.0); dfi[0,1] =  1.0 / 4.0 * csi * (csi - 1.0) * (2.0*eta - 1.0)
+            dfi[1,0] =  1.0 / 4.0 * (2.0*csi + 1.0) * eta * (eta - 1.0); dfi[1,1] =  1.0 / 4.0 * csi * (csi + 1.0) * (2.0*eta - 1.0)
+            dfi[2,0] =  1.0 / 4.0 * (2.0*csi - 1.0) * eta * (eta + 1.0); dfi[2,1] =  1.0 / 4.0 * csi * (csi - 1.0) * (2.0*eta + 1.0)
+            dfi[3,0] =  1.0 / 4.0 * (2.0*csi + 1.0) * eta * (eta + 1.0); dfi[3,1] =  1.0 / 4.0 * csi * (csi + 1.0) * (2.0*eta + 1.0)
+            dfi[4,0] = -csi * eta * (eta - 1.0);                         dfi[4,1] =  1.0 / 2.0 * (1.0 - csi*csi) * (2.0*eta - 1.0)
+            dfi[5,0] =  1.0 / 2.0 * (2.0*csi + 1.0) * (1.0 - eta*eta);   dfi[5,1] = -csi * (csi + 1.0) * eta
+            dfi[6,0] = -csi * eta * (eta + 1.0);                         dfi[6,1] =  1.0 / 2.0 * (1.0 - csi*csi) * (2.0*eta + 1.0)
+            dfi[7,0] =  1.0 / 2.0 * (2.0*csi - 1.0) * (1.0 - eta*eta);   dfi[7,1] = -csi * (csi - 1.0) * eta
+            dfi[8,0] = -2.0 * csi * (1.0 - eta*eta);                     dfi[8,1] = -2.0 * eta * (1.0 - csi*csi)
         
     elif (tipo_elemento == 2): # triangular
         if (n_nos_elem == 3): # aproximação linear
@@ -259,9 +315,41 @@ def der_funcoes_forma(tipo_elemento, n_nos_elem, csi, eta):
             dfi[2,0] =  0.0; dfi[2,1] =  1.0
             
         elif (n_nos_elem == 6): # aproximação quadrática
-            pass
+            dfi = np.zeros((n_nos_elem,2), dtype = float)
+            L1 = 1.0 - csi - eta
+            L2 = csi
+            L3 = eta
+            dfi[0,0] = 1.0 - 4.0*L1;  dfi[0,1] = 1.0 - 4.0*L1
+            dfi[1,0] = 4.0*L2 - 1.0;  dfi[1,1] = 0.0
+            dfi[2,0] = 0.0;           dfi[2,1] = 4.0*L3 - 1.0
+            dfi[3,0] = 4.0*(L1 - L2); dfi[3,1] = -4.0*L2
+            dfi[4,0] = 4.0*L3;        dfi[4,1] = 4.0*L2
+            dfi[5,0] = -4.0*L3;       dfi[5,1] = 4.0*(L1 - L3)
         elif (n_nos_elem == 10): # aproximação cúbica
-            pass
+            dfi = np.zeros((n_nos_elem,2), dtype = float)
+            L1 = 1.0 - csi - eta
+            L2 = csi
+            L3 = eta
+            dfi[0,0] = -1.0/2.0*(27.0*L1*L1 - 18.0*L1 + 2.0)
+            dfi[0,1] = -1.0/2.0*(27.0*L1*L1 - 18.0*L1 + 2.0)
+            dfi[1,0] =  1.0/2.0*(27.0*L2*L2 - 18.0*L2 + 2.0)
+            dfi[1,1] =  0.0
+            dfi[2,0] =  0.0
+            dfi[2,1] =  1.0/2.0*(27.0*L3*L3 - 18.0*L3 + 2.0)
+            dfi[3,0] =  9.0/2.0*(L1*(3.0*L1 - 1.0) - L2*(6.0*L1 - 1.0))
+            dfi[3,1] = -9.0/2.0*L2*(6.0*L1 - 1.0)
+            dfi[4,0] =  9.0/2.0*(L1*(6.0*L2 - 1.0) - L2*(3.0*L2 - 1.0))
+            dfi[4,1] = -9.0/2.0*L2*(3.0*L2 - 1.0)
+            dfi[5,0] =  9.0/2.0*L3*(6.0*L2 - 1.0)
+            dfi[5,1] =  9.0/2.0*L2*(3.0*L2 - 1.0)
+            dfi[6,0] =  9.0/2.0*L3*(3.0*L3 - 1.0)
+            dfi[6,1] =  9.0/2.0*L2*(6.0*L3 - 1.0)
+            dfi[7,0] = -9.0/2.0*L3*(3.0*L3 - 1.0)
+            dfi[7,1] =  9.0/2.0*(L1*(6.0*L3 - 1.0) - L3*(3.0*L3 - 1.0))
+            dfi[8,0] = -9.0/2.0*L3*(6.0*L1 - 1.0)
+            dfi[8,1] =  9.0/2.0*(L1*(3.0*L1 - 1.0) - L3*(6.0*L1 - 1.0))
+            dfi[9,0] =  27.0*L3*(L1 - L2)
+            dfi[9,1] =  27.0*L2*(L1 - L3)
         
     return dfi
  
@@ -288,10 +376,71 @@ def pontos_integracao(tipo_elemento,n_pontos_int):
             coord_pont_int[2] =  np.sqrt(3.0 / 5.0); w_coord_pont_int[2] = 5.0 / 9.0
             
         elif (n_pontos_int == 4):
-            pass
+            coord_pont_int = np.zeros((4), dtype =float)
+            w_coord_pont_int = np.zeros((4), dtype =float)
+            coord_pont_int[0] = -np.sqrt((3.0 + 2.0 * np.sqrt(6.0 / 5.0)) / 7.0)
+            coord_pont_int[1] = -np.sqrt((3.0 - 2.0 * np.sqrt(6.0 / 5.0)) / 7.0)
+            coord_pont_int[2] =  np.sqrt((3.0 - 2.0 * np.sqrt(6.0 / 5.0)) / 7.0)
+            coord_pont_int[3] =  np.sqrt((3.0 + 2.0 * np.sqrt(6.0 / 5.0)) / 7.0)
+            w_coord_pont_int[0] = (18.0 - np.sqrt(30.0)) / 36.0
+            w_coord_pont_int[1] = (18.0 + np.sqrt(30.0)) / 36.0
+            w_coord_pont_int[2] = (18.0 + np.sqrt(30.0)) / 36.0
+            w_coord_pont_int[3] = (18.0 - np.sqrt(30.0)) / 36.0
         
     elif (tipo_elemento == 2): # Quadratura de Hammer (triangulares)
-        pass
+        if (n_pontos_int == 1):
+            coord_pont_int = np.zeros((1,2), dtype =float)
+            w_coord_pont_int = np.zeros((1), dtype =float)
+            coord_pont_int[0,0] = 1.0 / 3.0; coord_pont_int[0,1] = 1.0 / 3.0
+            w_coord_pont_int[0] = 1.0 / 2.0
+            
+        elif (n_pontos_int == 3):
+            coord_pont_int = np.zeros((3,2), dtype =float)
+            w_coord_pont_int = np.zeros((3), dtype =float)
+            coord_pont_int[0,0] = 1.0 / 6.0; coord_pont_int[0,1] = 1.0 / 6.0
+            coord_pont_int[1,0] = 2.0 / 3.0; coord_pont_int[1,1] = 1.0 / 6.0
+            coord_pont_int[2,0] = 1.0 / 6.0; coord_pont_int[2,1] = 2.0 / 3.0
+            w_coord_pont_int[0] = 1.0 / 6.0
+            w_coord_pont_int[1] = 1.0 / 6.0
+            w_coord_pont_int[2] = 1.0 / 6.0
+            
+        elif (n_pontos_int == 4):
+            coord_pont_int = np.zeros((4,2), dtype =float)
+            w_coord_pont_int = np.zeros((4), dtype =float)
+            coord_pont_int[0,0] = 1.0 / 3.0; coord_pont_int[0,1] = 1.0 / 3.0
+            w_coord_pont_int[0] = -27.0 / 96.0
+            coord_pont_int[1,0] = 3.0 / 5.0; coord_pont_int[1,1] = 1.0 / 5.0
+            coord_pont_int[2,0] = 1.0 / 5.0; coord_pont_int[2,1] = 3.0 / 5.0
+            coord_pont_int[3,0] = 1.0 / 5.0; coord_pont_int[3,1] = 1.0 / 5.0
+            w_coord_pont_int[1] = 25.0 / 96.0
+            w_coord_pont_int[2] = 25.0 / 96.0
+            w_coord_pont_int[3] = 25.0 / 96.0
+            
+        elif (n_pontos_int == 6):
+            a = 0.816847572980459; b = 0.091576213509771; w1 = 0.054975871827661
+            c = 0.108103018168070; d = 0.445948490915965; w2 = 0.111690794839005
+            coord_pont_int = np.zeros((6,2), dtype =float)
+            w_coord_pont_int = np.zeros((6), dtype =float)
+            coord_pont_int[0,0] = b; coord_pont_int[0,1] = a; w_coord_pont_int[0] = w1
+            coord_pont_int[1,0] = a; coord_pont_int[1,1] = b; w_coord_pont_int[1] = w1
+            coord_pont_int[2,0] = b; coord_pont_int[2,1] = b; w_coord_pont_int[2] = w1
+            coord_pont_int[3,0] = d; coord_pont_int[3,1] = c; w_coord_pont_int[3] = w2
+            coord_pont_int[4,0] = c; coord_pont_int[4,1] = d; w_coord_pont_int[4] = w2
+            coord_pont_int[5,0] = d; coord_pont_int[5,1] = d; w_coord_pont_int[5] = w2
+            
+        elif (n_pontos_int == 7):
+            a = 0.059715871789770; b = 0.470142064105115; w1 = 0.066197076394253
+            c = 0.797426985353087; d = 0.101286507323456; w2 = 0.062969590272414
+            coord_pont_int = np.zeros((7,2), dtype =float)
+            w_coord_pont_int = np.zeros((7), dtype =float)
+            coord_pont_int[0,0] = 1.0 / 3.0; coord_pont_int[0,1] = 1.0 / 3.0
+            w_coord_pont_int[0] = 0.1125
+            coord_pont_int[1,0] = a; coord_pont_int[1,1] = b; w_coord_pont_int[1] = w1
+            coord_pont_int[2,0] = b; coord_pont_int[2,1] = a; w_coord_pont_int[2] = w1
+            coord_pont_int[3,0] = b; coord_pont_int[3,1] = b; w_coord_pont_int[3] = w1
+            coord_pont_int[4,0] = d; coord_pont_int[4,1] = c; w_coord_pont_int[4] = w2
+            coord_pont_int[5,0] = c; coord_pont_int[5,1] = d; w_coord_pont_int[5] = w2
+            coord_pont_int[6,0] = d; coord_pont_int[6,1] = d; w_coord_pont_int[6] = w2
     
     return coord_pont_int, w_coord_pont_int
  
@@ -380,7 +529,51 @@ def matriz_rigidez_elemento(tipo_elemento, tipo_EP,
                 kelem += np.dot(np.transpose(mat_B),np.dot(mat_D,mat_B)) * det_J * w_i * w_j * esp
     
     elif (tipo_elemento == 2): # triangular
-        pass
+        
+        # coordenada e peso dos pontos de integração
+        coord_pont_int, w_coord_pont_int = pontos_integracao(tipo_elemento,n_pont_int)
+        
+        # matriz de rigidez do elemento
+        kelem = np.zeros((2*n_nos_elem,2*n_nos_elem), dtype = float)
+        for i_ponto_int in range(0,n_pont_int):
+            
+            # coordenadas do ponto de integração
+            csi = coord_pont_int[i_ponto_int,0]
+            eta = coord_pont_int[i_ponto_int,1]
+            
+            # peso do ponto de integração
+            w_i = w_coord_pont_int[i_ponto_int]
+            
+            # derivada das funções de forma
+            dfi = der_funcoes_forma(tipo_elemento, n_nos_elem, csi, eta)
+            dN_dcsi = dfi[:,0]
+            dN_deta = dfi[:,1]
+            
+            # matriz jacobiana
+            mat_J = np.zeros((2,2), dtype = float)
+            for i_no in range(0,n_nos_elem):
+                mat_J[0,0] += dN_dcsi[i_no] * x[i_no]
+                mat_J[0,1] += dN_dcsi[i_no] * y[i_no]
+                mat_J[1,0] += dN_deta[i_no] * x[i_no]
+                mat_J[1,1] += dN_deta[i_no] * y[i_no]
+            
+            # determinante da matriz jacobiana
+            det_J = np.linalg.det(mat_J)
+            
+            # inversa da matriz jacobiana
+            inv_mat_J = np.zeros((2,2), dtype = float)
+            inv_mat_J = np.linalg.inv(mat_J)
+            
+            # matriz de relações cinemáticas
+            mat_B = np.zeros((3,2*n_nos_elem), dtype = float)
+            for i_no in range(0,n_nos_elem):
+                mat_B[0,2*i_no]     = dN_dcsi[i_no]*inv_mat_J[0,0] + dN_deta[i_no]*inv_mat_J[0,1] 
+                mat_B[1,2*i_no + 1] = dN_dcsi[i_no]*inv_mat_J[1,0] + dN_deta[i_no]*inv_mat_J[1,1]
+                mat_B[2,2*i_no]     = dN_dcsi[i_no]*inv_mat_J[1,0] + dN_deta[i_no]*inv_mat_J[1,1]
+                mat_B[2,2*i_no + 1] = dN_dcsi[i_no]*inv_mat_J[0,0] + dN_deta[i_no]*inv_mat_J[0,1] 
+            
+            # matriz de rigidez do elemento
+            kelem += np.dot(np.transpose(mat_B),np.dot(mat_D,mat_B)) * det_J * w_i * esp
     
     return kelem
 
@@ -481,16 +674,52 @@ def coord_adimensionais_nos_elementos(tipo_elemento, n_nos_elem):
             coord_adim[2,0] = -1.0; coord_adim[2,1] =  1.0
             coord_adim[3,0] =  1.0; coord_adim[3,1] =  1.0 
         elif (n_nos_elem == 8):
-            pass
+            coord_adim = np.zeros((n_nos_elem,2), dtype = float)
+            coord_adim[0,0] = -1.0; coord_adim[0,1] = -1.0
+            coord_adim[1,0] =  1.0; coord_adim[1,1] = -1.0
+            coord_adim[2,0] = -1.0; coord_adim[2,1] =  1.0
+            coord_adim[3,0] =  1.0; coord_adim[3,1] =  1.0
+            coord_adim[4,0] =  0.0; coord_adim[4,1] = -1.0
+            coord_adim[5,0] =  1.0; coord_adim[5,1] =  0.0
+            coord_adim[6,0] =  0.0; coord_adim[6,1] =  1.0
+            coord_adim[7,0] = -1.0; coord_adim[7,1] =  0.0
         elif (n_nos_elem == 9):
-            pass
+            coord_adim = np.zeros((n_nos_elem,2), dtype = float)
+            coord_adim[0,0] = -1.0; coord_adim[0,1] = -1.0
+            coord_adim[1,0] =  1.0; coord_adim[1,1] = -1.0
+            coord_adim[2,0] = -1.0; coord_adim[2,1] =  1.0
+            coord_adim[3,0] =  1.0; coord_adim[3,1] =  1.0
+            coord_adim[4,0] =  0.0; coord_adim[4,1] = -1.0
+            coord_adim[5,0] =  1.0; coord_adim[5,1] =  0.0
+            coord_adim[6,0] =  0.0; coord_adim[6,1] =  1.0
+            coord_adim[7,0] = -1.0; coord_adim[7,1] =  0.0
+            coord_adim[8,0] =  0.0; coord_adim[8,1] =  0.0
     elif (tipo_elemento == 2): # triangulares
         if (n_nos_elem == 3):
-            pass
+            coord_adim = np.zeros((n_nos_elem,2), dtype = float)
+            coord_adim[0,0] = 0.0; coord_adim[0,1] = 0.0
+            coord_adim[1,0] = 1.0; coord_adim[1,1] = 0.0
+            coord_adim[2,0] = 0.0; coord_adim[2,1] = 1.0
         elif (n_nos_elem == 6):
-            pass
+            coord_adim = np.zeros((n_nos_elem,2), dtype = float)
+            coord_adim[0,0] = 0.0; coord_adim[0,1] = 0.0
+            coord_adim[1,0] = 1.0; coord_adim[1,1] = 0.0
+            coord_adim[2,0] = 0.0; coord_adim[2,1] = 1.0
+            coord_adim[3,0] = 1.0 / 2.0; coord_adim[3,1] = 0.0
+            coord_adim[4,0] = 1.0 / 2.0; coord_adim[4,1] = 1.0 / 2.0
+            coord_adim[5,0] = 0.0; coord_adim[5,1] = 1.0 / 2.0
         elif (n_nos_elem == 10):
-            pass
+            coord_adim = np.zeros((n_nos_elem,2), dtype = float)
+            coord_adim[0,0] = 0.0; coord_adim[0,1] = 0.0
+            coord_adim[1,0] = 1.0; coord_adim[1,1] = 0.0
+            coord_adim[2,0] = 0.0; coord_adim[2,1] = 1.0
+            coord_adim[3,0] = 1.0 / 3.0; coord_adim[3,1] = 0.0
+            coord_adim[4,0] = 2.0 / 3.0; coord_adim[4,1] = 0.0
+            coord_adim[5,0] = 2.0 / 3.0; coord_adim[5,1] = 1.0 / 3.0
+            coord_adim[6,0] = 1.0 / 3.0; coord_adim[6,1] = 2.0 / 3.0
+            coord_adim[7,0] = 0.0; coord_adim[7,1] = 2.0 / 3.0
+            coord_adim[8,0] = 0.0; coord_adim[8,1] = 1.0 / 3.0
+            coord_adim[9,0] = 1.0 / 3.0; coord_adim[9,1] = 1.0 / 3.0
     
     return coord_adim
 
